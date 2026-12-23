@@ -2,11 +2,11 @@
 
 # قطوة البوقو: مغامرة السما
 
-<img src="Screenshots/35_finish_party.png" width="820" alt="القطو وسالم وعمر وضاري يحتفلون عند الجرس">
-
 <a href="https://github.com/salemq8/pogo-cat-sky-adventure/releases/latest/download/PogoCat_Windows.zip"><img src="docs/download.png" width="460" alt="حمّل اللعبة"></a>
 
-[كل الإصدارات](https://github.com/salemq8/pogo-cat-sky-adventure/releases)
+**حمّل، فك الضغط، وشغّل `PogoCat.exe`** · [كل الإصدارات](https://github.com/salemq8/pogo-cat-sky-adventure/releases)
+
+<img src="Screenshots/35_finish_party.png" width="820" alt="القطو وسالم وعمر وضاري يحتفلون عند الجرس">
 
 </div>
 
