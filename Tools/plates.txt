@@ -1,0 +1,28 @@
+tilt off=(0.00, 0.00) jump=False maxTilt=0 sink=0.00
+   [0.80 x0.23 vy3.7 tilt0 lean0] [0.68 x0.22 vy3.6 tilt0 lean0] [0.68 x0.21 vy3.7 tilt0 lean0] [0.67 x0.21 vy3.7 tilt0 lean0] [0.67 x0.22 vy3.7 tilt0 lean0] [0.68 x0.21 vy3.7 tilt0 lean0] [0.67 x0.21 vy3.7 tilt0 lean0] [0.67
+tilt off=(0.00, 0.00) jump=True maxTilt=0 sink=0.00
+   [0.80 x0.23 vy6.1 tilt0 lean0] [1.86 x0.33 vy6.4 tilt0 lean0] [1.99 x0.34 vy6.4 tilt0 lean0] [1.99 x0.34 vy6.4 tilt0 lean0] [1.99 x0.34 vy6.4 tilt0 lean0]
+tilt off=(0.50, 0.00) jump=False maxTilt=9 sink=0.00
+   [0.80 x0.23 vy3.4 tilt3 lean1] [0.56 x0.21 vy3.5 tilt8 lean1] [0.56 x0.21 vy3.5 tilt4 lean0] [0.60 x0.21 vy3.5 tilt5 lean0] [0.58 x0.21 vy3.5 tilt5 lean0] [0.58 x0.21 vy3.5 tilt5 lean0] [0.58 x0.21 vy3.5 tilt5 lean0] [0.58 x0.21 vy3.5 tilt5 lean0]
+tilt off=(0.50, 0.00) jump=True maxTilt=11 sink=0.00
+   [0.80 x0.23 vy5.9 tilt3 lean1] [1.67 x0.32 vy6.1 tilt2 lean1] [1.82 x0.33 vy6.1 tilt2 lean1] [1.80 x0.33 vy6.1 tilt2 lean1] [1.81 x0.33 vy6.1 tilt2 lean1]
+tilt off=(0.00, 0.90) jump=False maxTilt=17 sink=0.01
+   [0.80 x0.22 vy2.9 tilt5 lean1] [0.34 x0.20 vy3.2 tilt15 lean0] [0.31 x0.19 vy3.3 tilt9 lean0] [0.42 x0.20 vy3.2 tilt7 lean0] [0.40 x0.20 vy3.2 tilt10 lean0] [0.37 x0.20 vy3.2 tilt9 lean0] [0.39 x0.19 vy3.2 tilt9 lean0] [0.39 x0.20 vy3.2 tilt9 lean0] [0.39
+tilt off=(0.00, 0.90) jump=True maxTilt=19 sink=0.01
+   [0.80 x0.22 vy5.3 tilt4 lean1] [1.32 x0.30 vy5.6 tilt7 lean1] [1.46 x0.30 vy5.5 tilt4 lean1] [1.42 x0.30 vy5.6 tilt5 lean1] [1.44 x0.30 vy5.5 tilt5 lean1] [1.44 x0.30 vy5.5 tilt5 lean1]
+seesaw off=(0.00, 0.00) jump=False maxTilt=0 sink=0.00
+   [0.80 x0.23 vy3.7 tilt0 lean0] [0.68 x0.22 vy3.6 tilt0 lean0] [0.68 x0.21 vy3.7 tilt0 lean0] [0.67 x0.21 vy3.7 tilt0 lean0] [0.67 x0.22 vy3.7 tilt0 lean0] [0.68 x0.21 vy3.7 tilt0 lean0] [0.67 x0.21 vy3.7 tilt0 lean0] [0.67
+seesaw off=(0.00, 0.00) jump=True maxTilt=0 sink=0.00
+   [0.80 x0.23 vy6.1 tilt0 lean0] [1.86 x0.33 vy6.4 tilt0 lean0] [1.99 x0.34 vy6.4 tilt0 lean0] [1.99 x0.34 vy6.4 tilt0 lean0] [1.99 x0.34 vy6.4 tilt0 lean0]
+seesaw off=(0.50, 0.00) jump=False maxTilt=0 sink=0.00
+   [0.80 x0.23 vy3.7 tilt0 lean0] [0.68 x0.22 vy3.6 tilt0 lean0] [0.68 x0.21 vy3.7 tilt0 lean0] [0.67 x0.21 vy3.7 tilt0 lean0] [0.67 x0.22 vy3.7 tilt0 lean0] [0.68 x0.21 vy3.7 tilt0 lean0] [0.67 x0.21 vy3.7 tilt0 lean0] [0.67
+seesaw off=(0.50, 0.00) jump=True maxTilt=0 sink=0.00
+   [0.80 x0.23 vy6.1 tilt0 lean0] [1.86 x0.33 vy6.4 tilt0 lean0] [1.99 x0.34 vy6.4 tilt0 lean0] [1.99 x0.34 vy6.4 tilt0 lean0] [1.99 x0.34 vy6.4 tilt0 lean0]
+seesaw off=(0.00, 0.90) jump=False maxTilt=4 sink=0.00
+   [0.80 x0.23 vy3.4 tilt2 lean0] [0.57 x0.21 vy3.5 tilt2 lean0] [0.59 x0.21 vy3.5 tilt2 lean0] [0.59 x0.21 vy3.5 tilt2 lean0] [0.59 x0.21 vy3.5 tilt2 lean0] [0.59 x0.21 vy3.5 tilt2 lean0] [0.59 x0.21 vy3.5 tilt2 lean0] [0.59 x0.21 vy3.5 tilt2 lean0]
+seesaw off=(0.00, 0.90) jump=True maxTilt=5 sink=0.00
+   [0.80 x0.23 vy5.9 tilt1 lean0] [1.69 x0.31 vy6.1 tilt1 lean0] [1.80 x0.32 vy6.0 tilt1 lean0] [1.79 x0.32 vy6.0 tilt1 lean0] [1.79 x0.32 vy6.1 tilt1 lean0]
+seesaw off=(0.00, -1.60) jump=False maxTilt=6 sink=0.00
+   [0.80 x0.22 vy2.9 tilt3 lean0] [0.37 x0.19 vy3.3 tilt5 lean0] [0.41 x0.19 vy3.3 tilt3 lean0] [0.45 x0.19 vy3.2 tilt3 lean0] [0.42 x0.19 vy3.2 tilt4 lean0] [0.43 x0.19 vy3.2 tilt3 lean0] [0.43 x0.19 vy3.2 tilt3 lean0] [0.43 x0.19 vy3.2 tilt4 lean0] [0.43
+seesaw off=(0.00, -1.60) jump=True maxTilt=8 sink=0.00
+   [0.80 x0.22 vy5.3 tilt2 lean0] [1.36 x0.29 vy5.5 tilt2 lean1] [1.46 x0.29 vy5.5 tilt2 lean1] [1.43 x0.29 vy5.5 tilt2 lean1] [1.44 x0.29 vy5.5 tilt2 lean1] [1.44 x0.29 vy5.5 tilt2 lean1]

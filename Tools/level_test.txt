@@ -1,0 +1,78 @@
+PASS L2 Sunset Carousel noise=0.00 seed=1 time=33.0s falls=0 fish=3/3 reached=16/16
+    1@3s 2@4s 3@6s 4@9s 5@10s 6@13s 7@14s 8@17s 9@21s 10@22s 11@24s 12@26s 13@29s 14@30s 15@32s 16@33s
+PASS L2 Sunset Carousel noise=0.00 seed=2 time=33.0s falls=0 fish=3/3 reached=16/16
+    1@3s 2@4s 3@6s 4@9s 5@10s 6@13s 7@14s 8@17s 9@21s 10@22s 11@24s 12@26s 13@29s 14@30s 15@32s 16@33s
+PASS L2 Sunset Carousel noise=0.00 seed=3 time=33.0s falls=0 fish=3/3 reached=16/16
+    1@3s 2@4s 3@6s 4@9s 5@10s 6@13s 7@14s 8@17s 9@21s 10@22s 11@24s 12@26s 13@29s 14@30s 15@32s 16@33s
+PASS L2 Sunset Carousel noise=0.05 seed=1 time=32.7s falls=0 fish=3/3 reached=16/16
+    1@3s 2@4s 3@6s 4@9s 5@10s 6@12s 7@14s 8@17s 9@20s 10@22s 11@24s 12@26s 13@29s 14@30s 15@31s 16@33s
+FAIL L2 Sunset Carousel noise=0.05 seed=2 time=84.5s falls=26 fish=2/3 reached=11/16
+    1@3s 2@4s 3@6s 4@9s 5@10s 6@13s 7@14s 8@17s 9@18s 10@21s 11@21s FELL(on 11->12 adv=False jump=False at (-0.09, -6.56, 5.43) foot after 2.3s) FELL(on 11->12 adv=False jump=True at (-0.21, -6.53, 5.29) foot after 5.1s) FELL(on 11->12 adv=False jump=True at (-0.16, -6.53, 5.16) foot after 7.9s) FELL(on 11->12 adv=False jump=True at (0.19, -6.54, 5.17) foot after 10.8s) FELL(on 11->12 adv=False jump=True at (-0.06, -6.52, 6.02) foot after 13.5s) FELL(on 11->12 adv=False jump=True at (0.26, -6.51, 5.21) foot after 16.4s) FELL(on 11->12 adv=False jump=True at (-0.17, -6.52, 5.16) foot after 19.2s) FELL(on 11->12 adv=False jump=True at (-0.09, -6.52, 5.15) foot after 22.1s) FELL(on 11->12 adv=False jump=True at (-0.23, -6.55, 5.18) foot after 24.9s) FELL(on 11->12 adv=False jump=True at (0.20, -6.55, 5.20) foot after 27.8s) FELL(on 11->12 adv=False jump=True at (0.26, -6.54, 5.18) foot after 30.6s) FELL(on 11->12 adv=False jump=True at (-0.14, -6.51, 5.95) foot after 33.4s) FELL(on 11->12 adv=False jump=True at (-0.18, -6.52, 5.17) foot after 36.2s) FELL(on 11->12 adv=False jump=True at (0.14, -6.54, 5.14) foot after 39.0s)
+     stuck t=61.50 foot=(-0.02, 0.58, 1.02) v=(-0.03, 2.83, 4.55) tilt=16 stance=False land=False/1.00 on 11->12 adv=True jump=True move=(0.05, 1.00)
+     stuck t=61.75 foot=(-0.01, 0.96, 2.65) v=(0.03, 0.35, 4.60) tilt=13 stance=False land=False/1.00 on 11->12 adv=True jump=True move=(-0.02, 1.00)
+     stuck t=62.00 foot=(-0.02, 0.77, 3.88) v=(0.01, -2.09, 4.09) tilt=21 stance=False land=False/1.00 on 11->12 adv=False jump=False move=(0.04, 0.60)
+     stuck t=62.25 foot=(-0.01, -0.08, 4.74) v=(0.11, -4.47, 3.45) tilt=16 stance=False land=False/1.00 on 11->12 adv=False jump=False move=(0.04, 0.68)
+     stuck t=62.50 foot=(0.05, -1.38, 5.13) v=(0.35, -5.02, -0.71) tilt=9 stance=False land=False/1.00 on 11->12 adv=False jump=True move=(0.04, 0.43)
+     stuck t=62.75 foot=(0.15, -2.93, 4.83) v=(0.27, -7.30, -0.05) tilt=4 stance=False land=False/1.00 on 11->12 adv=False jump=True move=(-0.02, 0.47)
+     stuck t=63.00 foot=(0.19, -5.04, 4.93) v=(0.14, -9.44, 0.58) tilt=2 stance=False land=False/1.00 on 11->12 adv=False jump=True move=(-0.06, 0.47) FELL(on 11->12 adv=False jump=True at (0.19, -6.53, 5.16) foot after 41.9s)
+     stuck t=63.25 foot=(0.20, -7.65, 5.19) v=(-0.05, -11.40, 1.16) tilt=1 stance=False land=False/1.00 on 11->12 adv=False jump=True move=(-0.05, 0.37)
+     stuck t=63.50 foot=(0.15, -10.73, 5.54) v=(-0.23, -13.17, 1.35) tilt=2 stance=False land=False/1.00 on 11->12 adv=False jump=True move=(-0.07, 0.32)
+     stuck t=63.75 foot=(0.00, 0.69, -0.09) v=(0.01, -1.13, 0.30) tilt=7 stance=False land=True/0.28 on 11->11 adv=True jump=True move=(0.04, 0.84)
+     stuck t=64.00 foot=(0.00, 0.10, 0.03) v=(0.03, -3.55, 0.94) tilt=9 stance=False land=True/0.02 on 11->11 adv=True jump=True move=(0.01, 0.97)
+     stuck t=64.25 foot=(0.01, 0.28, 0.49) v=(0.11, 3.82, 4.53) tilt=22 stance=False land=False/1.00 on 11->12 adv=True jump=True move=(0.02, 1.00) FELL(on 11->12 adv=False jump=True at (0.18, -6.55, 5.16) foot after 44.7s) FELL(on 11->12 adv=False jump=True at (-0.04, -6.50, 5.13) foot after 47.5s) FELL(on 11->12 adv=False jump=True at (0.31, -6.55, 5.16) foot after 50.4s) FELL(on 11->12 adv=False jump=True at (0.11, -6.55, 5.16) foot after 53.2s) FELL(on 11->12 adv=False jump=True at (0.01, -6.53, 5.14) foot after 56.1s) FELL(on 11->12 adv=False jump=True at (-0.18, -6.50, 5.15) foot after 58.9s) FELL(on 11->12 adv=False jump=True at (0.31, -6.53, 5.23) foot after 61.7s) FELL(on 11->12 adv=False jump=True at (0.22, -6.51, 5.19) foot after 64.6s) FELL(on 11->12 adv=False jump=True at (-0.25, -6.53, 5.19) foot after 67.4s) FELL(on 11->12 adv=False jump=True at (-0.19, -6.54, 5.20) foot after 70.3s) FELL(on 11->12 adv=False jump=True at (-0.10, -6.55, 5.14) foot after 73.1s)
+PASS L2 Sunset Carousel noise=0.05 seed=3 time=32.6s falls=0 fish=3/3 reached=16/16
+    1@3s 2@4s 3@6s 4@9s 5@10s 6@13s 7@14s 8@17s 9@21s 10@22s 11@24s 12@26s 13@29s 14@30s 15@31s 16@33s
+PASS L2 Sunset Carousel noise=0.10 seed=1 time=50.6s falls=2 fish=3/3 reached=16/16
+    1@3s 2@4s FELL(on 2->3 adv=False jump=True at (-1.52, -6.75, 3.95) foot after 2.5s) 1@10s 2@11s FELL(on 2->2 adv=False jump=False at (-1.70, -6.72, 2.68) foot after 5.6s) 1@20s 2@21s 3@23s 4@27s 5@29s 6@32s 7@33s 8@37s 9@39s 10@40s 11@42s 12@44s 13@46s 14@49s 15@50s 16@51s
+PASS L2 Sunset Carousel noise=0.10 seed=2 time=33.6s falls=0 fish=3/3 reached=16/16
+    1@3s 2@4s 3@6s 4@9s 5@10s 6@13s 7@14s 8@17s 9@21s 10@22s 11@24s 12@26s 13@29s 14@31s 15@32s 16@34s
+FAIL L2 Sunset Carousel noise=0.10 seed=3 time=109.6s falls=1 fish=3/3 reached=13/16
+    1@3s 2@4s 3@5s 4@9s 5@10s 6@13s
+     stuck t=52.75 foot=(-3.96, -0.43, 5.49) v=(1.17, 0.00, -0.94) tilt=11 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(-0.05, -0.49)
+     stuck t=53.00 foot=(-3.68, -0.44, 5.24) v=(1.08, 0.00, -1.03) tilt=10 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(-0.01, -0.50)
+     stuck t=53.25 foot=(-3.45, -0.44, 4.95) v=(0.96, -0.01, -1.07) tilt=9 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(0.00, -0.41)
+     stuck t=53.50 foot=(-3.25, -0.45, 4.66) v=(0.82, 0.00, -1.31) tilt=8 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(-0.05, -0.59)
+     stuck t=53.75 foot=(-3.06, -0.45, 4.32) v=(0.64, 0.00, -1.37) tilt=8 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(-0.17, -0.55)
+     stuck t=54.00 foot=(-2.91, -0.44, 3.94) v=(0.48, 0.00, -1.41) tilt=9 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(-0.25, -0.49)
+     stuck t=54.25 foot=(-2.81, -0.44, 3.58) v=(0.36, -0.01, -1.45) tilt=8 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(-0.25, -0.50)
+     stuck t=54.50 foot=(-2.75, -0.44, 3.18) v=(0.15, 0.00, -1.47) tilt=9 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(-0.35, -0.36)
+     stuck t=54.75 foot=(-2.74, -0.44, 2.78) v=(0.00, 0.00, -1.51) tilt=9 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(-0.39, -0.39)
+     stuck t=55.00 foot=(-2.77, -0.44, 2.40) v=(-0.16, 0.00, -1.48) tilt=9 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(-0.42, -0.33)
+     stuck t=55.25 foot=(-2.85, -0.44, 2.00) v=(-0.35, 0.00, -1.43) tilt=10 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(-0.44, -0.16)
+     stuck t=55.50 foot=(-2.98, -0.44, 1.61) v=(-0.47, 0.00, -1.40) tilt=11 stance=False land=False/1.00 on 6->7 adv=False jump=True move=(-0.40, -0.13) FELL(on 6->7 adv=False jump=True at (-8.15, -7.22, 0.75) foot after 75.1s) 5@90s 6@92s 7@95s 8@98s 9@100s 10@104s 11@105s 12@107s 13@110s
+PASS L1 Morning Meadow noise=0.00 seed=1 time=28.4s falls=0 fish=3/3 reached=15/15
+    1@3s 2@5s 3@8s 4@10s 5@11s 6@12s 7@13s 8@15s 9@16s 10@18s 11@19s 12@22s 13@24s 14@26s 15@28s
+PASS L1 Morning Meadow noise=0.00 seed=2 time=28.4s falls=0 fish=3/3 reached=15/15
+    1@3s 2@5s 3@8s 4@10s 5@11s 6@12s 7@13s 8@15s 9@16s 10@18s 11@19s 12@22s 13@24s 14@26s 15@28s
+PASS L1 Morning Meadow noise=0.00 seed=3 time=28.4s falls=0 fish=3/3 reached=15/15
+    1@3s 2@5s 3@8s 4@10s 5@11s 6@12s 7@13s 8@15s 9@16s 10@18s 11@19s 12@22s 13@24s 14@26s 15@28s
+PASS L1 Morning Meadow noise=0.05 seed=1 time=28.4s falls=0 fish=3/3 reached=15/15
+    1@3s 2@5s 3@7s 4@10s 5@11s 6@12s 7@13s 8@15s 9@16s 10@18s 11@19s 12@22s 13@24s 14@26s 15@28s
+PASS L1 Morning Meadow noise=0.05 seed=2 time=38.4s falls=1 fish=3/3 reached=15/15
+    1@3s 2@5s 3@7s 4@10s 5@11s 6@12s 7@13s 8@15s 9@16s 10@18s 11@19s 12@22s 13@24s FELL(on 13->14 adv=False jump=True at (-0.34, -6.70, 4.87) foot after 3.8s) 11@30s 12@33s 13@35s 14@37s 15@39s
+PASS L1 Morning Meadow noise=0.05 seed=3 time=28.5s falls=0 fish=3/3 reached=15/15
+    1@3s 2@5s 3@8s 4@10s 5@11s 6@12s 7@13s 8@15s 9@16s 10@18s 11@19s 12@22s 13@24s 14@26s 15@28s
+PASS L1 Morning Meadow noise=0.10 seed=1 time=34.2s falls=1 fish=2/3 reached=15/15
+    1@3s 2@5s 3@7s 4@10s 5@11s 6@12s 7@13s 8@15s FELL(on 8->9 adv=False jump=True at (-1.27, -6.53, 5.24) foot after 2.9s) 8@20s 9@21s 10@24s 11@25s 12@28s 13@30s 14@32s 15@35s
+PASS L1 Morning Meadow noise=0.10 seed=2 time=28.0s falls=0 fish=3/3 reached=15/15
+    1@3s 2@5s 3@7s 4@9s 5@10s 6@12s 7@13s 8@14s 9@16s 10@17s 11@19s 12@21s 13@24s 14@26s 15@28s
+PASS L1 Morning Meadow noise=0.10 seed=3 time=33.4s falls=1 fish=2/3 reached=15/15
+    1@3s 2@5s 3@7s 4@9s FELL(on 4->5 adv=False jump=True at (3.62, -7.44, 2.13) foot after 2.9s) 4@13s 5@15s 6@17s 7@18s 8@19s 9@21s 10@22s 11@25s 12@27s 13@30s 14@32s 15@34s
+PASS L4 Frosty Climb noise=0.00 seed=1 time=32.9s falls=0 fish=3/3 reached=16/16
+    1@3s 2@5s 3@8s 4@10s 5@13s 6@14s 7@18s 8@20s 9@21s 10@23s 11@24s 12@26s 13@29s 14@30s 15@32s 16@33s
+PASS L4 Frosty Climb noise=0.00 seed=2 time=32.9s falls=0 fish=3/3 reached=16/16
+    1@3s 2@5s 3@8s 4@10s 5@13s 6@14s 7@18s 8@20s 9@21s 10@23s 11@24s 12@26s 13@29s 14@30s 15@32s 16@33s
+PASS L4 Frosty Climb noise=0.00 seed=3 time=32.9s falls=0 fish=3/3 reached=16/16
+    1@3s 2@5s 3@8s 4@10s 5@13s 6@14s 7@18s 8@20s 9@21s 10@23s 11@24s 12@26s 13@29s 14@30s 15@32s 16@33s
+PASS L4 Frosty Climb noise=0.05 seed=1 time=51.3s falls=2 fish=2/3 reached=16/16
+    1@3s 2@6s FELL(on 2->3 adv=False jump=True at (0.48, -6.55, 4.43) foot after 4.0s) 1@13s 2@16s 3@19s 4@23s 5@25s 6@26s FELL(on 6->6 adv=False jump=False at (3.73, -7.06, -0.34) foot after 5.2s) 6@33s 7@37s 8@38s 9@40s 10@41s 11@44s 12@45s 13@48s 14@49s 15@51s 16@52s
+PASS L4 Frosty Climb noise=0.05 seed=2 time=36.3s falls=0 fish=3/3 reached=16/16
+    1@3s 2@6s 3@8s 4@12s 5@15s 6@16s 7@20s 8@22s 9@22s 10@24s 11@27s 12@28s 13@31s 14@33s 15@34s 16@36s
+PASS L4 Frosty Climb noise=0.05 seed=3 time=43.1s falls=1 fish=2/3 reached=16/16
+    1@3s 2@5s 3@8s 4@10s 5@13s 6@14s 7@19s 8@20s 9@22s 10@23s 11@23s 12@25s 13@28s 14@29s 15@31s FELL(on 15->16 adv=False jump=True at (-4.12, -13.23, 1.03) foot after 3.3s) 12@36s 13@39s 14@41s 15@42s 16@43s
+PASS L4 Frosty Climb noise=0.10 seed=1 time=60.7s falls=4 fish=2/3 reached=16/16
+    1@3s 2@6s 3@8s 4@11s 5@13s 6@14s 7@20s FELL(on 7->7 adv=False jump=False at (0.29, -8.01, -2.37) foot after 3.6s) 6@25s FELL(on 6->6 adv=False jump=True at (3.91, -7.01, -0.62) foot after 5.0s) 6@32s FELL(on 6->6 adv=False jump=True at (3.30, -7.02, -0.60) foot after 3.7s) 6@38s FELL(on 6->6 adv=False jump=True at (3.34, -7.05, -0.68) foot after 3.8s) 6@43s 7@46s 8@48s 9@49s 10@51s 11@52s 12@53s 13@57s 14@58s 15@59s 16@62s
+PASS L4 Frosty Climb noise=0.10 seed=2 time=55.9s falls=3 fish=3/3 reached=16/16
+    1@3s 2@6s 3@9s 4@11s 5@13s FELL(on 5->6 adv=False jump=True at (3.40, -6.52, 0.32) foot after 2.7s) 6@17s 7@21s 8@23s FELL(on 8->9 adv=False jump=True at (-1.77, -9.34, -2.86) foot after 2.6s) 6@27s 7@30s 8@32s 9@33s 10@34s 11@37s 12@38s 13@42s 14@43s 15@44s FELL(on 15->16 adv=False jump=True at (-4.18, -13.25, 1.28) foot after 3.6s) 12@50s 13@53s 14@54s 15@56s 16@57s
+PASS L4 Frosty Climb noise=0.10 seed=3 time=41.3s falls=1 fish=3/3 reached=16/16
+    1@3s 2@5s 3@8s 4@10s 5@13s 6@14s FELL(on 6->6 adv=False jump=True at (3.24, -7.05, -0.43) foot after 6.5s) 6@22s 7@26s 8@28s 9@29s 10@32s 11@33s 12@34s 13@37s 14@39s 15@40s 16@42s

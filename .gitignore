@@ -1,0 +1,24 @@
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Ll]ogs/
+[Oo]bj/
+UserSettings/
+*.csproj
+*.sln
+*.slnx
+# builds and test output (the game itself is on the Releases page)
+/Builds/
+/Tests/
+/PogoCat_Windows*/
+# older versions, everything in them is in PogoCat_Unity_Dhari
+/PogoCat_Unity/
+/PogoCat_Unity_Salem/
+/PogoCat_Unity_Basbousa/
+/PogoCat_Unity_Omar/
+/PogoCat_Unity_Karts/
+# made again by the scripts in Source_Art
+*.npz
+*.blend[0-9]*
+__pycache__/
+*.log
