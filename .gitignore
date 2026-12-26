@@ -11,14 +11,39 @@ UserSettings/
 /Builds/
 /Tests/
 /PogoCat_Windows*/
-# older versions, everything in them is in PogoCat_Unity_Dhari
+/StreamerParty_Windows*/
+# older versions, everything in them is in StreamerParty_Unity_Dahoom
+/StreamerParty_Unity/
+/StreamerParty_Unity_Noni/
+/StreamerParty_Unity_Basbousa/
+/StreamerParty_Unity_DhariCar/
+/StreamerParty_Unity_Gulf/
 /PogoCat_Unity/
 /PogoCat_Unity_Salem/
 /PogoCat_Unity_Basbousa/
 /PogoCat_Unity_Omar/
 /PogoCat_Unity_Karts/
+/PogoCat_Unity_Dhari/
 # made again by the scripts in Source_Art
 *.npz
 *.blend[0-9]*
 __pycache__/
 *.log
+*.nbc
+*.nbi
+# in-between files of the newer art, the scripts make them again
+/Source_Art/Noni/build/
+/Source_Art/Noni/captures/
+/Source_Art/Noni/old/
+/Source_Art/Basbousa_New/build/
+/Source_Art/Human/build/
+/Source_Art/Gulf/renders/
+/Source_Art/Karts/renders/
+/Source_Art/Dahoom/build/
+/Source_Art/Dahoom/car/build/
+/Source_Art/Dahoom/race/build*/
+# reference drawings stay on the author's computer
+/Source_Art/Noni/ref/
+/Source_Art/Basbousa_New/reference/
+/Source_Art/Dahoom/ref*/
+/Screenshots/5?_before_after*

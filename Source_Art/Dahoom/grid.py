@@ -1,0 +1,8 @@
+"""grid.py picture x0 y0 x1 y1 zoom out [step]: enlarged crop with a coordinate grid in pixels of the picture"""
+import sys
+from PIL import Image, ImageDraw, ImageFont
+p,x0,y0,x1,y1,z,out=sys.argv[1:8]; x0,y0,x1,y1=map(int,(x0,y0,x1,y1)); z=float(z); st=int(sys.argv[8]) if len(sys.argv)>8 else 10
+im=Image.open(p).convert('RGB').crop((x0,y0,x1,y1)); im=im.resize((round(im.width*z),round(im.height*z)),Image.LANCZOS); d=ImageDraw.Draw(im,'RGBA'); f=ImageFont.truetype('arial.ttf',13)
+for x in range((x0+st-1)//st*st,x1,st): X=(x-x0)*z; b=x%(5*st)==0; d.line((X,0,X,im.height),fill=(0,90,255,130 if b else 50)); d.text((X+1,1),str(x),fill=(0,0,200,255),font=f) if b or st*z>38 else 0
+for y in range((y0+st-1)//st*st,y1,st): Y=(y-y0)*z; b=y%(5*st)==0; d.line((0,Y,im.width,Y),fill=(255,0,60,130 if b else 50)); d.text((1,Y+1),str(y),fill=(200,0,0,255),font=f) if b or st*z>18 else 0
+im.save(out); print(im.size)

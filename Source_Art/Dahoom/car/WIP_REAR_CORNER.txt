@@ -1,0 +1,11 @@
+FINISHED (was: work in progress). The state before this job lies in build/before_w141/.
+Everything is made by "bash mesh.sh" (about 45 s): lamptrace.py -> cut_all.py + car_more.py -> thin.py -> dec_blender.py -> car_build.py.
+Result: build/model.npz (24 parts, 110,246 triangles) + build/paint.png (2048). Dahoom_Car.blend is made from it with car_blend.py -- --noexport.
+
+no badges      art.py wipes them out of the drawings (wipe), car_more.py builds none: grille mesh runs through, boot and wings are plain, hub caps plain dark
+boot lip       lip.py: a strip of its own whose rows run along the crease, the edge and the foot; it belongs to the part Body and has its own piece of the paint map
+tail lamp      lamptrace.py: outlines in the corner chart s=(x-y)/sqrt2, z; tail.py: lens (Tail_Lamp) and bright bar (Tail_Light), all fronts turned outwards, a dark skirt under the bodywork closes the gap
+rear corner    car_build.py: facets, rear_quarter, corner_rear, reflect; chart 'corner' (4 pixels a unit) so that no seam of the map lies on the black ring
+wheel arch     car_shape.py behind_wheel: the corner behind the rear wheel is pulled outwards, its edge runs down in one line
+head lamps     car_more.py blade and LED: running light and white blocks have clean outlines and are not thinned any more; only the bed (lamp_dark) is
+The arm of the tail lamp towards the plate is solid as in the 180 drawing (225 shows it only as a tint): the race camera looks from behind.

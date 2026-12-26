@@ -4,7 +4,7 @@ import numpy as np, os, sys, time
 from scipy.interpolate import PchipInterpolator as Pchip
 from skimage.measure import marching_cubes
 from concurrent.futures import ThreadPoolExecutor
-HERE=os.path.dirname(os.path.abspath(__file__)); CH=1.206                    # chin height
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','Human')); import hand as HA; CH=1.206                    # chin height
 F=np.float32
 def V(*a): return np.array(a,F)
 def smin(a,b,k): h=np.clip(.5+.5*(b-a)/k,0,1); return b+(a-b)*h-k*h*(1-h)
@@ -72,7 +72,7 @@ def hair(P):
     return d
 
 # ---------------------------------------------------------------- hoodie
-ARM=32.0; SH=(.248,.005,1.112); L1,L2=.215,.235                             # rest pose: arms 32 deg below horizontal
+ARM=20.0; SH=(.248,.005,1.112); L1,L2=.215,.235                             # rest pose: arms 20 deg below horizontal
 def armspace(P,side):
     """World -> arm frame of the +X arm (x along the arm, y = world y, z = back of the hand)."""
     Q=np.stack([P[...,0]*side,P[...,1],P[...,2]],-1)-V(*SH); a=np.radians(ARM); c,s=np.cos(a),np.sin(a)
@@ -81,13 +81,15 @@ TORSO=Loft([(.618,.258,-.232,.198),(.630,.283,-.256,.216),(.668,.288,-.264,.221)
 SLV=Pchip([-.12,-.05,.04,.12,.18,.25,.315,.352,.376,.388,.400,.428,.440],[.110,.122,.125,.123,.122,.127,.130,.123,.103,.090,.093,.092,.084])
 def chevron(q):
     """signed distance along the sleeve to the black chevron (arm space): the point looks at the shoulder on the outside of the arm"""
-    a=np.abs(q[...,1]); c=.140+1.02*a; under=np.clip(-q[...,2]/.12,0,1); return np.abs(q[...,0]-(c-.055*under*under))-.043
+    a=np.abs(q[...,1]); c=.140+1.02*a; under=np.clip(-q[...,2]/.12,0,1); return np.abs(q[...,0]-(c+.045*under*under))-.043
 COLLAR=[(0,-.192,1.124),(.075,-.192,1.172),(.155,-.134,1.222),(.202,-.02,1.254),(.178,.085,1.276),(.098,.150,1.286),(0,.170,1.288)]
-def hoodie(P):
-    d=TORSO(P); Q=np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1); d=smin(d,cone(Q,(.06,.01,1.15),(.21,.01,1.112),.11,.112),.06)
+def sleeve(q):
+    x=q[...,0]; rr=np.hypot(q[...,1],q[...,2]*1.02); s=np.maximum((rr-SLV(np.clip(x,-.12,.44)).astype(F))*.92,np.maximum(-.10-x,x-.438)); return smax(s,-np.maximum(rr-.073,.410-x),.006)
+def hoodie(P,arms=True):
+    d=TORSO(P); Q=np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1); d=smin(d,cone(Q,(.06,.01,1.15),(.21,.01,1.112),.11,.112),.06) if arms else d
     q=armspace(np.stack([Q[...,0],P[...,1],P[...,2]],-1),1); x=q[...,0]; rr=np.hypot(q[...,1],q[...,2]*1.02)
-    s=np.maximum((rr-SLV(np.clip(x,-.12,.44)).astype(F))*.92,np.maximum(-.10-x,x-.438)); s=smax(s,-np.maximum(rr-.076,.412-x),.006); k=.070*np.clip(1-(x-.02)/.16,.10,1)+.004
-    d=smin(d,s,k)
+    s=sleeve(q); k=.070*np.clip(1-(x-.02)/.16,.10,1)+.004
+    d=smin(d,s,k) if arms else d
     for a,b,r in (((.205,-.205,1.045),(.150,-.258,.945),.011),((.214,-.185,1.00),(.214,-.232,.90),.010),((.215,.17,1.03),(.170,.215,.93),.012),((.05,-.315,.795),(.17,-.292,.752),.008),((-.16,-.285,.80),(-.05,-.315,.755),.008)): d=smax(d,-cone(Q if a[0]>=.2 else P,a,b,r,.002),.030)   # folds
     C=spline(COLLAR,6); r=np.interp(np.linspace(0,1,len(C)),[0,.2,.5,.8,1],[.036,.043,.052,.055,.057]); e=np.full(d.shape,9,F)
     for i in range(len(C)-1): e=np.minimum(e,cone(Q,C[i],C[i+1],r[i],r[i+1]))
@@ -95,7 +97,7 @@ def hoodie(P):
     D=spline([(.080,-.140,1.10),(.140,-.170,1.135),(.205,-.115,1.170),(.246,.0,1.185),(.225,.12,1.175),(.13,.21,1.13),(0,.245,1.095)],6); g=np.interp(np.linspace(0,1,len(D)),[0,.25,.6,1],[.014,.032,.044,.055]); f=np.full(d.shape,9,F)
     for i in range(len(D)-1): f=np.minimum(f,cone(Q,D[i],D[i+1],g[i],g[i+1]))
     bag=ell(P,(0,.186,1.172),(.262,.116,.126),rot('x',8)); bag=smin(bag,ell(P,(0,.226,1.080),(.172,.094,.108)),.05); bag=smax(bag,-ell(P,(0,.214,1.312),(.165,.040,.055)),.03)
-    e=smin(e,smin(bag,f,.030),.009); d=smin(d,e,.007)
+    e=smin(e,smin(bag,f,.045),.020); d=smin(d,e,.012)
     neck=ell(P,(0,-.005,1.30),(.146,.135,.17)); front=np.maximum(np.abs(P[...,0])*.95+(1.150-P[...,2])*.9,P[...,1]+.02)*.7
     return smax(smax(d,-neck,.015),-np.maximum(front,neck-.045),.012)
 
@@ -109,17 +111,10 @@ def trousers(P):
 
 # ---------------------------------------------------------------- hands (arm frame, wrist at x=L1+L2)
 WR=L1+L2
-FING={'index':((.112,-.069,.004),-9,.100,.0258),'middle':((.124,-.024,.007),-2,.110,.0265),'ring':((.120,.022,.006),5,.101,.0255),'pinky':((.104,.064,.002),14,.083,.0230)}
-THUMB=[(.030,-.052,-.006),(.078,-.112,-.010),(.128,-.138,-.008)]
-def fj(n):
-    b,a,l,r=FING[n]; a=np.radians(a); d=np.array([np.cos(a),np.sin(a),0]); b=np.array(b); return [b,b+d*l*.48+[0,0,.003],b+d*(l-r)+[0,0,-.006]],r
+FING=HA.FING                                                                  # the hand itself is shared: ../Human/hand.py
 def hand(q):
-    h=q-V(WR,0,0); d=sup(h,(.060,0,0),(.080,.088,.041),2.7)
-    d=smin(d,cone(h,(-.09,0,0),(-.01,0,0),.070,.071),.03)
-    for n in FING: (a,b,c),r=fj(n); f=smin(cone(h,a,b,r*1.04,r),cone(h,b,c,r,r*.93),.006); d=smin(d,f,.010)
-    t=smin(cone(h,THUMB[0],THUMB[1],.036,.029),cone(h,THUMB[1],THUMB[2],.029,.0265),.01); d=smin(d,t,.020)
-    d=smin(d,ell(h,(.045,-.040,-.022),(.045,.036,.026)),.02); d=smax(d,-ell(h,(.075,.012,-.052),(.045,.040,.017)),.02)   # palm pad and hollow
-    return np.maximum(d,-.082-h[...,0])
+    h=q-V(WR,0,0); fore=lambda h:HA.cone(h,(-.12,0,0),(-.018,0,0),.067,.058)
+    return np.maximum(HA.shape(h,fore),-.095-h[...,0])
 
 # ---------------------------------------------------------------- sneakers (his left foot)
 FX=.180
@@ -139,8 +134,8 @@ def sneaker(P):
 
 PARTS={ # name: (function, low corner, high corner, voxel)
  'head':(head,(-.30,-.35,CH-.10),(.30,.30,CH+.56),.0052),'hair':(hair,(-.36,-.38,CH+.16),(.36,.36,CH+.70),.0040),
- 'hoodie':(hoodie,(-.69,-.38,.59),(.69,.37,1.38),.0060),'trousers':(trousers,(-.37,-.26,.13),(.37,.25,.68),.0060),
- 'hand':(hand,(WR-.10,-.20,-.13),(WR+.27,.13,.13),.0036),'sneaker':(sneaker,(.02,-.29,-.02),(.35,.24,.25),.0042)}
+ 'hoodie':(hoodie,(-.78,-.38,.59),(.78,.37,1.38),.0060),'trousers':(trousers,(-.37,-.26,.13),(.37,.25,.68),.0060),
+ 'hand':(hand,(WR-.10,-.20,-.13),(WR+.27,.13,.13),.0030),'sneaker':(sneaker,(.02,-.29,-.02),(.35,.24,.25),.0042)}
 def sculpt(n):
     f,lo,hi,h=PARTS[n]; t=time.time(); ax=[np.arange(l,u+h,h,dtype=F) for l,u in zip(lo,hi)]; G=np.empty([len(a) for a in ax],F)
     X,Y=np.meshgrid(ax[0],ax[1],indexing='ij')
@@ -151,6 +146,6 @@ def sculpt(n):
 if __name__=='__main__':
     which=sys.argv[1:] or list(PARTS); out={}; path=os.path.join(HERE,'build','parts.npz')
     if sys.argv[1:] and os.path.exists(path): out=dict(np.load(path))
-    with ThreadPoolExecutor(5) as ex:
+    with ThreadPoolExecutor(2) as ex:
         for n,v,t in ex.map(sculpt,which): out[n+'_v'],out[n+'_t']=v,t
     np.savez(path,**out)

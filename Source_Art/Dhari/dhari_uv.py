@@ -9,7 +9,7 @@ def active(o): bpy.ops.object.select_all(action='DESELECT'); o.select_set(True);
 for i,n,o in obs:
     active(o); me=o.data; reg=np.zeros(len(me.polygons),int)
     if n=='tee':                                                                  # sleeves apart from the body, so no island folds over itself
-        c=np.array([p.center for p in me.polygons]); a=math.radians(32)
+        c=np.array([p.center for p in me.polygons]); a=math.radians(20)
         for r,sd in ((1,1),(2,-1)): x=c[:,0]*sd-.260; z=c[:,2]-1.106; ax=x*math.cos(a)-z*math.sin(a); rr=np.hypot(c[:,1]-.005,x*math.sin(a)+z*math.cos(a)); reg[(ax>.075)&(rr<.155)]=r
     for r in range(reg.max()+1):
         me.polygons.foreach_set('select',(reg==r).tolist()); me.update(); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE'); bpy.ops.uv.smart_project(angle_limit=math.radians(62 if n not in ('head','beard') else 75),island_margin=0,area_weight=.6,correct_aspect=True,scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT')

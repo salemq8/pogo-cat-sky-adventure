@@ -1,12 +1,12 @@
 <div dir="rtl" align="center">
 
-# قطوة البوقو: مغامرة السما
+# ستريمر بارتي
 
-<a href="https://github.com/salemq8/pogo-cat-sky-adventure/releases/latest/download/PogoCat_Windows.zip"><img src="docs/download.png" width="460" alt="حمّل اللعبة"></a>
+<a href="https://github.com/salemq8/streamer-party/releases/latest/download/StreamerParty_Windows.zip"><img src="docs/download.png" width="460" alt="حمّل ستريمر بارتي"></a>
 
-**حمّل، فك الضغط، وشغّل `PogoCat.exe`** · [كل الإصدارات](https://github.com/salemq8/pogo-cat-sky-adventure/releases)
+**حمّل، فك الضغط، وشغّل `StreamerParty.exe`** · حوالي 100 ميجا · [كل الإصدارات](https://github.com/salemq8/streamer-party/releases)
 
-<img src="Screenshots/35_finish_party.png" width="820" alt="القطو وسالم وعمر وضاري يحتفلون عند الجرس">
+<img src="Screenshots/53_seven_drivers.jpg" width="820" alt="السواقين السبعة وسياراتهم">
 
 </div>
 
@@ -14,9 +14,9 @@
 
 ## شلون أشغّلها؟
 
-1. **حمّل** الملف `PogoCat_Windows.zip` من الزر البرتقالي فوق.
+1. **حمّل** الملف `StreamerParty_Windows.zip` من الزر البرتقالي فوق.
 2. **فك الضغط:** اضغط على الملف بالزر اليمين، واختر Extract All (استخراج الكل).
-3. **شغّل:** افتح مجلد `PogoCat`، واضغط مرتين على `PogoCat.exe`.
+3. **شغّل:** افتح مجلد `StreamerParty`، واضغط مرتين على `StreamerParty.exe`.
 
 ما تحتاج تثبيت. لازم ويندوز 10 أو 11 نسخة 64 بت.
 
@@ -25,60 +25,82 @@
 > - لا تشغّلها من داخل الملف المضغوط. فك الضغط أول، وخل كل الملفات مع بعض بنفس المجلد.
 > - اللعبة مو موقّعة رقميًا، فممكن يطلع لك تنبيه من ويندوز أول مرة. إذا حمّلتها من هالصفحة، اضغط More info وبعدها Run anyway.
 
-## التحكم
+## شلون أحدّثها؟
 
-| | الكيبورد والماوس | يد التحكم |
-|---|---|---|
-| ميّل ووجّه | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> أو الأسهم | العصا اليسار |
-| نطة عالية | <kbd>Space</kbd> (اضغط مطوّل) | A أو RT |
-| نطة مثالية | <kbd>Space</kbd> لحظة الهبوط | A أو RT |
-| نطات خفيفة | <kbd>Shift</kbd> | B أو LT |
-| لف الكاميرا | الماوس | العصا اليمين |
-| ارجع لنقطة الحفظ | <kbd>R</kbd> | View |
-| وقفة | <kbd>Esc</kbd> | Menu |
+إذا نزلت نسخة جديدة، زر **التحديثات** فوق بالقائمة الرئيسية يصير برتقالي ومكتوب عليه "تحديث جديد!". اضغطه، وبعدها **حدث الحين**. اللعبة تنزّل التحديث وتسكر وترجع تفتح بروحها، وتقدمك يبقى مثل ما هو.
 
-### سباق السيارات
-
-| | الكيبورد | يد التحكم |
-|---|---|---|
-| بنزين / بريك | <kbd>W</kbd> / <kbd>S</kbd> | RT / LT |
-| لف | <kbd>A</kbd> / <kbd>D</kbd> | العصا اليسار |
-| درفت | <kbd>Space</kbd> وأنت تلف | RB أو LB |
-| استخدم الغرض | <kbd>E</kbd> أو <kbd>Ctrl</kbd> | X |
-| شوف وراك | <kbd>Q</kbd> | Y |
-| رجعني للطريق | <kbd>R</kbd> | View |
+> **عندك النسخة القديمة (قطوة البوقو 1.0)؟** ما فيها زر التحديث، فحمّل اللعبة من هني مرة وحدة بس. تقدمك القديم ينتقل بروحه.
 
 ## شنو فيها؟
 
-- **5 مراحل** بالسما، وتلعبها بالقطوة الأصلية أو بسبوسة.
-- **الربع معاك:** سالم عند البداية والنهاية، وعمر وضاري يتقاسمون نقاط الحفظ، والثلاثة يحتفلون معاك عند الجرس.
-- **سباق سيارات:** 3 حلبات و4 سواقين: القطو وبسبوسة وسالم وعمر.
+- **مغامرة البوقو:** 5 مراحل بالسما، وتلعبها بقطوة البوقو أو بسبوسة أو نوني.
+- **الربع معاك:** سالم وعمر وضاري ودحوم موجودين بالمراحل يشجعونك.
+- **سباق السيارات:** 7 سواقين، ولكل واحد سيارته، و7 حلبات: الكويت والدوحة والرياض وجدة، وثلاث حلبات فوق السما.
+- **4 مودات:** سباق سريع، ضد الوقت، الأخير يطلع، وصيد السمك. وفوقها 3 كؤوس بالنقاط.
+- **10 أدوات:** تونة وكرك وتمر وصقر ومغناطيس وهرن وغيرها، ومعاها درفت وتيربو وتصادم حقيقي.
+- **يد بلايستيشن وإكس بوكس،** وتقدر تغيّر كل الأزرار من الإعدادات.
 - عربي وإنجليزي، والحفظ تلقائي.
 
 <table>
 <tr>
-<td><img src="Screenshots/34_dhari_cheers.png" alt="ضاري يحتفل بالنطة"></td>
-<td><img src="Screenshots/38_omar_black_car.png" alt="سيارة عمر السودة"></td>
+<td><img src="Screenshots/56_doha.jpg" alt="حلبة الدوحة وقت الغروب"></td>
+<td><img src="Screenshots/55_kuwait.jpg" alt="حلبة الكويت وأبراجها"></td>
 </tr>
 <tr>
-<td><img src="Screenshots/40_driver_select.png" alt="اختيار السايق"></td>
-<td><img src="Screenshots/39_omar_black_car_race.png" alt="سيارة عمر بالسباق"></td>
+<td><img src="Screenshots/57_riyadh.jpg" alt="حلبة الرياض وسيارة ضاري الوردية"></td>
+<td><img src="Screenshots/58_jeddah.jpg" alt="حلبة جدة بالليل"></td>
+</tr>
+<tr>
+<td><img src="Screenshots/59_three_characters.jpg" alt="اختيار الشخصية: قطوة البوقو وبسبوسة ونوني"></td>
+<td><img src="Screenshots/60_dahoom_wink.jpg" alt="مغامرة البوقو فوق السما، وضاري ودحوم على جزرهم"></td>
+</tr>
+<tr>
+<td><img src="Screenshots/54_seven_tracks.jpg" alt="صفحة اختيار الحلبة"></td>
+<td><img src="Screenshots/61_buttons.jpg" alt="صفحة تغيير الأزرار"></td>
 </tr>
 </table>
+
+## التحكم
+
+### مغامرة البوقو
+
+| | الكيبورد والماوس | بلايستيشن | إكس بوكس |
+|---|---|---|---|
+| ميّل ووجّه | <kbd>W A S D</kbd> أو الأسهم | العصا اليسار | العصا اليسار |
+| نطة عالية | <kbd>Space</kbd> (اضغط مطوّل) | ✕ أو R2 | A أو RT |
+| نطة مثالية | <kbd>Space</kbd> لحظة الهبوط | ✕ أو R2 | A أو RT |
+| نطات خفيفة | <kbd>Shift</kbd> | ○ أو L2 | B أو LT |
+| لف الكاميرا | الماوس | العصا اليمين | العصا اليمين |
+| ارجع لنقطة الحفظ | <kbd>R</kbd> | Create (بيد PS4 اسمه Share) | View |
+| وقفة | <kbd>Esc</kbd> أو <kbd>P</kbd> | Options | Menu |
+
+### سباق السيارات
+
+| | الكيبورد | بلايستيشن | إكس بوكس |
+|---|---|---|---|
+| بنزين | <kbd>W</kbd> | R2 | RT |
+| بريك | <kbd>S</kbd> | L2 | LT |
+| لف | <kbd>A</kbd> يسار، <kbd>D</kbd> يمين | العصا اليسار | العصا اليسار |
+| درفت | <kbd>Space</kbd> وأنت تلف | R1 أو L1 | RB أو LB |
+| استخدم الأداة | <kbd>E</kbd> أو <kbd>Ctrl</kbd> | □ | X |
+| شوف وراك | <kbd>Q</kbd> | △ | Y |
+| رجعني للطريق | <kbd>R</kbd> | Create (بيد PS4 اسمه Share) | View |
+
+تبي أزرار ثانية؟ من الإعدادات، افتح **غيّر أزرار اليد والكيبورد**.
 
 ## للمطورين
 
 | المجلد | شنو فيه |
 |---|---|
-| `PogoCat_Unity_Dhari/` | مشروع Unity الكامل (6000.5.3f1) |
-| `Source_Art/` | ملفات Blender والخامات والسكربتات والأصوات |
-| `Tools/` | سكربتات البناء والاختبار |
-| `Screenshots/` | صور من اللعبة |
+| `StreamerParty_Unity_Dahoom` | مشروع Unity الكامل (6000.5.3f1) |
+| `Source_Art` | ملفات Blender والخامات، والسكربتات اللي تسوي المجسمات والأصوات |
+| `Tools` | سكربتات البناء والاختبار |
+| `Screenshots` | صور من اللعبة |
 
-افتح `PogoCat_Unity_Dhari` من Unity Hub، وبعدها المشهد `Assets/PogoCat/Scenes/Main.unity`. لبناء نسخة ويندوز: **Pogo Cat > Build Windows release**.
+افتح `StreamerParty_Unity_Dahoom` من Unity Hub، وبعدها المشهد `Assets/PogoCat/Scenes/Main.unity`. لبناء نسخة ويندوز: **Streamer Party > Build Windows release**.
 
 الشرح المفصل في [اقرأني - README.md](<اقرأني - README.md>). هو يذكر بعد النسخ الأقدم، وهي مو مرفوعة هني لأن آخر نسخة فيها كل شي.
 
-الخطوط مبنية على Lalezar وReadex Pro برخصة SIL Open Font License 1.1.
+الخطوط مبنية على Lalezar وReadex Pro، ومعاهم Liberation Sans، وكلها برخصة SIL Open Font License 1.1.
 
 </div>

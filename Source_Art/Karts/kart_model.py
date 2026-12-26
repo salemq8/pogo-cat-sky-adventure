@@ -166,7 +166,7 @@ I['Kart_Tyres']=t
 
 SPEC={'cat':('FF8A3D','2FB5AC'),'basbousa':('FF6F91','FFD35C'),'salem':('3E8FE0','FFC63D'),'omar':('E0A05C','3A2C2A')}
 if 'preview' not in argv:
-    P,A,T=kart(); M={'Kart_Paint':P,'Kart_Accent':A,'Kart_Trim':T,'Kart_WheelF':wheel(.235,.21),'Kart_WheelR':wheel(.275,.27),'Kart_Steer':steering(),**{'Kart_Deco_'+k:v for k,v in D.items()},**I}
+    M={'Kart_Steer':steering(),**I}   # the cars themselves come from cars.py now
     obs={n:m.build(n,None,.6) for n,m in M.items()}; print('TRIS',{n:sum(len(p.vertices)-2 for p in o.data.polygons) for n,o in obs.items()})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT,'Karts.blend')); os.makedirs(FBX,exist_ok=True); export(os.path.join(FBX,'Karts.fbx'),list(obs.values()))
 else:

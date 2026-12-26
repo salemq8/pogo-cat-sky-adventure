@@ -1,0 +1,25 @@
+def r(s,a,b,n=1):
+    assert s.count(a)==n,(s.count(a),a[:90]); return s.replace(a,b)
+p=open('car_parts.py',encoding='utf8').read()
+p=r(p,"TLN=[(112.,-9.4,-3.2),(115,-9.8,-.2),(118,-10.1,2.2),(124,-10.4,4.8),(130,-10.4,6.6),(137,-10.2,7.9),(144,-10.2,9.1),(151,-10.2,10.1),(158,-10.3,11.4),(163,-10.4,13.)","TLN=[(112.,-9.0,-2.6),(115,-9.3,.4),(118,-9.6,2.6),(124,-9.8,5.0),(130,-9.7,6.8),(137,-9.4,8.1),(144,-9.4,9.2),(151,-9.4,10.2),(158,-9.5,11.5),(163,-9.6,13.)")
+p=r(p,"TLU=pc([(278,180.5),(284,180.2),(290,180.),(296,179.8),(302,179.5),(308,179.),(314,178.5),(320,177.8),(326,176.7)","TLU=pc([(278,179.8),(284,179.6),(290,179.5),(296,179.3),(302,179.1),(308,178.7),(314,178.3),(320,177.6),(326,176.6)")
+p=r(p,"TLO=pc([(278,180.),(281.6,178.6),(284,176.6),(288,174.2),(292,172.6),(296,171.4)","TLO=pc([(278,179.),(281.6,177.8),(284,176.),(288,173.8),(292,172.3),(296,171.2)")
+p=r(p,"TLX=pc([(140,133.2),(150,134.2),(163,135.4),(172,135.6),(180,136.)])","TLX=pc([(140,133.9),(150,135.),(163,136.2),(172,136.3),(180,136.5)])"); p=r(p,"strip('r',v,TLN,114.2,184.)","strip('r',v,TLN,113.6,184.)")
+open('car_parts.py','w',encoding='utf8',newline='').write(p)
+t=open('tail.py',encoding='utf8').read()
+t=r(t,"z=np.array([112.8,115,117.5","z=np.array([112.2,114.6,117.5"); t=r(t,"X([(134.6,162.),(134.7,166.),(134.8,170.),(134.9,float(P.RT0(134.9))+.6),top(138.),top(140.6)])","X([(135.3,162.),(135.4,166.),(135.5,170.),(135.5,float(P.RT0(135.5))+.6),top(138.3),top(140.6)])")
+t=r(t,"(315.,173.3),(309.,174.2),(302.,175.),(295.,175.9),(288.,177.1),(280.4,178.9)","(315.,173.2),(309.,174.),(302.,174.7),(295.,175.5),(288.,176.5),(280.4,178.)"); t=r(t,"at_y([(279.9,178.2)])","at_y([(279.9,177.4)])")
+t=r(t,"BAR0,BARR=(116.6,291.)","BAR0,BARR=(116.2,290.5)")
+t=r(t,"n=int(np.ceil((143.4-x0)/pitch)); RED","jn=136.9; edges=list(np.arange(jn,x0-pitch,-pitch)[::-1])+list(np.arange(jn+1.13,144.7,1.13)); n=len(edges)-1; RED")
+t=r(t,"a,b=x0+j*pitch,min(x0+(j+1)*pitch,143.4); m=len(zz)","a,b=edges[j],edges[j+1]; wd=b-a; m=len(zz)"); t=r(t,"over=(a+b)/2>P.TLX(167.)","over=a>jn-.1; kk=2.25 if over else k")
+t=r(t,"u=np.clip((x-a)/pitch,0,1); up=.45 if over else .10; return p+np.array([0,1.,0])*(up+u*pitch*k)[:,None],nn,p","u=np.clip((x-a)/wd,0,1); up=.45 if over else .10; return p+np.array([0,1.,0])*(up+u*wd*kk)[:,None],nn,p")
+t=r(t,"col=RED if over else INK_ if (not back or last) else MARK","col=RED if over else INK_ if (not back or last or np.abs((w[i0,0]+w[i1,0])/2-np.interp((w[i0,1]+w[i1,1])/2,[149.6,154.7,160.6,174.6],[112.4,115.4,119.3,131.4]))<1.25) else MARK")
+t=r(t,"np.minimum(L,L[-1]-L); r=r*np.sqrt(np.clip(1-(1-np.clip(e/1.6,0,1))**2,.12,1))","np.minimum(L,L[-1]-L); r=r*np.sqrt(np.clip(1-(1-np.clip(e/2.2,0,1))**2,.10,1))")
+open('tail.py','w',encoding='utf8',newline='').write(t)
+b=open('car_build.py',encoding='utf8').read()
+b=r(b,"SEAM_=np.array([(114.6,154.4),(117.2,160.),(120.4,163.6),(124.4,165.6),(128.6,166.4)])","SEAM_=np.array([(112.6,150.),(115.4,154.7),(119.3,160.6),(131.4,174.6)])"); b=r(b,"*((ay>ax)&(X<130))[:,None]","*((ay>ax)&(X<132)&(Z>151.5))[:,None]")
+i=b.index("    w=2.2+7.6*st(126,107,Z); b=near(d-w,0.)"); j=b.index("    out=out.copy(); out[q]=o; return out",i)
+b=b[:i]+"""    zz=[99.5,103.6,110,113]; band=np.stack([np.interp(Z,zz,q_) for q_ in ((69,73,61,58),(64,67,55,53),(61,65,53,50))],1); s1=st(-16,-8,a)[:,None]; band=band*(1-s1)+np.array([59.,54.,51.])*s1; s1=st(-2,7,a)[:,None]; band=band*(1-s1)+np.array([42.,39.,37.])*s1          # light band that runs on under the lamp and fades out round the corner
+    b=(st(-27,-22,a)*st(9,5,a)*st(100.2,101.2,Z)*st(114.5,112.5,Z)*(d>.5)*(ay+ax>0))[:,None]; o=o*(1-b)+band*b
+"""+b[j:]
+open('car_build.py','w',encoding='utf8',newline='').write(b); print('ok')

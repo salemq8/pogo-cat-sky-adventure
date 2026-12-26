@@ -90,9 +90,12 @@ u=((620+x/1.619e-3)-572)*8; vv=((1130-z/1.619e-3)-412)*8; ok=(u>1)&(u<798)&(vv>1
 k=np.flatnonzero(PN=='trousers'); x,y,z=P[k].T; base,dk=hx('7A6A67'),hx('4C3F40'); c=shade(base,dk,k,.35,.95); c=mix(c,hx('8B7B77'),.30*np.exp(-(((np.abs(x)-.17)/.09)**2+((z-.41)/.09)**2))*(y<0)); fly=(y<-.1)*(np.abs(x+.0)<.0022)*(z>.47); c=mix(c,dk,.6*fly); fly2=(y<-.1)*np.exp(-((np.hypot(x-.012,(z-.50)*1.0)-.030)/.0022)**2)*(z<.53)*(x>-.005)*(z<.50); c=mix(c,dk,.5*fly2); c=mix(c,dk,.55*np.exp(-((z-.196)/.0045)**2)); c=mix(c,dk,.22*(z<.19)*st(.3,.8,.5+.5*np.sin(np.arctan2(np.abs(x)-.157,-y)*46))); C[k]=c*(1+.05*(n2(x*120,z*120,31)-.5))[:,None]
 # ---- hands, feet
 for s,L in ((1,'L'),(-1,'R')):
-    k=np.flatnonzero(PN=='hand'+L); q=S.armspace(P[k],s); hh=q-np.array([S.WR,0,0],F); nz=NR[k][:,0]*s*np.sin(np.radians(S.ARM))+NR[k][:,2]*np.cos(np.radians(S.ARM)); c=shade(SKIN,SKD,k,.30,.90); palm=st(-.15,-.6,nz)*st(-.01,.03,hh[:,0]); c=mix(c,hx('F59E6C'),.55*palm); l=np.hypot(hh[:,0]-.030,hh[:,1]+.068)-.052; c=mix(c,SKD,.55*palm*np.exp(-(l/.0022)**2)*(hh[:,1]>-.055)*(hh[:,0]<.085)); l2=hh[:,0]-.083-.010*np.sin(hh[:,1]*26); c=mix(c,SKD,.35*palm*np.exp(-(l2/.0020)**2)*(np.abs(hh[:,1]-.01)<.05))
-    for f in S.FING:
-        (a,b,e),r=S.fj(f); u=(e-a)/np.linalg.norm(e-a); t=(hh-b)@u; lat=np.linalg.norm(hh-b-t[:,None]*u,axis=1); c=mix(c,SKD,.35*(lat<r*1.25)*np.exp(-(t/.0020)**2)*(np.abs(nz)>.4)); tip=(hh-e)@u; c=mix(c,SKR,.28*(lat<r*1.3)*st(-.015,.02,tip))
+    k=np.flatnonzero(PN=='hand'+L); q=S.armspace(P[k],s); hh=q-np.array([S.WR,0,0],F); nz=NR[k][:,0]*s*np.sin(np.radians(S.ARM))+NR[k][:,2]*np.cos(np.radians(S.ARM)); c=shade(SKIN,SKD,k,.30,.90); palm=st(-.15,-.6,nz)*st(-.01,.03,hh[:,0]); c=mix(c,hx('F59E6C'),.50*palm); c=mix(c,SKD*.62,.62*S.HA.between(hh.astype(float),NR[k][:,1]))
+    l=np.hypot(hh[:,0]-.020,hh[:,1]+.066)-.048; c=mix(c,SKD,.50*palm*np.exp(-(l/.0020)**2)*(hh[:,1]>-.050)*(hh[:,0]<.066)); l2=hh[:,0]-.074-.012*np.sin(hh[:,1]*24+.4); c=mix(c,SKD,.35*palm*np.exp(-(l2/.0019)**2)*(np.abs(hh[:,1]-.008)<.044))
+    for f in S.FING:                                                        # creases inside the finger joints, warmer tips
+        jt=S.HA.joints(f); rr=S.HA.radii(f)
+        for a,b,e,r in ((jt[0],jt[1],jt[2],rr[1]),(jt[1],jt[2],jt[3],rr[2])): u=(e-a)/np.linalg.norm(e-a); t=(hh-b)@u; lat=np.linalg.norm(hh-b-t[:,None]*u,axis=1); c=mix(c,SKD,.30*(lat<r*1.25)*np.exp(-(t/.0018)**2)*st(-.2,-.6,nz))
+        u=(jt[3]-jt[2])/np.linalg.norm(jt[3]-jt[2]); lat=(hh-jt[3])-((hh-jt[3])@u)[:,None]*u; c=mix(c,SKR,.26*(np.linalg.norm(lat,axis=1)<rr[3]*1.35)*st(-.018,.016,(hh-jt[3])@u))
     C[k]=c
     k=np.flatnonzero(PN=='foot'+L); q=S.footspace(P[k]*np.array([s,1,1],F)); c=shade(SKIN,SKD,k,.30,.90); C[k]=mix(c,SKR,.30*st(-.17,-.22,q[:,1]))
     k=np.flatnonzero(PN=='sandal'+L); q=S.footspace(P[k]*np.array([s,1,1],F)); z=q[:,2]; c=mix(hx('2B2224'),hx('453A3C'),st(.35,.9,AO[k])); c=mix(c,hx('564A4B'),.55*st(.5,.95,NR[k][:,2])*(z>.075)); c=mix(c,hx('2A2123'),.7*np.exp(-((z-.034)/.0022)**2)*(np.abs(NR[k][:,2])<.5)); C[k]=c

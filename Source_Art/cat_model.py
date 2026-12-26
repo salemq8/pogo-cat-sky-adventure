@@ -1,6 +1,6 @@
 """Pogo Cat hero character: mesh, vertex colours, rig, animation clips and the pogo stick, built from scratch (Blender 5.1).
    blender -b -P cat_model.py -- <out_dir> <fbx_dir> [preview]"""
-import bpy, math, sys, os
+import bpy, math, mathutils, sys, os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pogo_mesh import *
 argv = sys.argv[sys.argv.index('--')+1:]
@@ -9,7 +9,10 @@ reset(); scene = bpy.context.scene
 
 # ------------------------------------------------------------------ layout (metres, cat looks towards -Y)
 HC=Vector((0,.045,1.335)); HR=Vector((.285,.245,.235))
-SH=(.125,.095,1.035); EL=(.215,.055,.925); HA=(.205,-.012,1.0)
+SH=(.125,.095,1.035); HOLD=[(.090,-.040,-.110),(-.010,-.067,.075)]                          # shoulder, and where both halves of the arm point when the paws hold the bar
+_l=[math.sqrt(sum(c*c for c in d)) for d in HOLD]
+def _go(p,d,l): k=l/math.sqrt(sum(c*c for c in d)); return tuple(a+b*k for a,b in zip(p,d))
+EL=_go(SH,(.74,-.20,-.64),_l[0]); HA=_go(EL,(.66,-.38,-.65),_l[1])                                # modelled with a relaxed, nearly straight arm: a sharp elbow in the rest pose is what used to tear
 HI=(.085,.125,.80); KN=(.145,.015,.715); FO=(.125,.0,.60)
 TAIL=[(0,.235,.80),(0,.34,.79),(0,.43,.85),(0,.475,.95),(0,.465,1.06),(0,.49,1.16),(0,.55,1.23)]
 SCA=[(.05,.17,1.13),(.09,.29,1.13),(.11,.41,1.09),(.12,.53,1.07)]
@@ -55,6 +58,14 @@ def limb_col(end,r=.075,stripes=()):
 def body_w(p):
     t=sst(.80,.98,p.z); return {'pelvis':1-t,'chest':t}
 
+def limb(pts,radii,names,seg=24,sub=10,blend=.062):
+    """Arm or leg: every ring of the tube gets one weight, and a half-way bone (names[1]) carries the ring in the bend, so it stays round"""
+    vs,fs=tube(pts,radii,seg=seg,sub=sub); path=catmull(pts,sub); cum=[0]
+    for a,b in zip(path,path[1:]): cum.append(cum[-1]+(b-a).length)
+    J=cum[sub]; n=len(path); W={}
+    for i,p in enumerate(vs):
+        k=min(n-1,max(0,i//seg-5)); u=(cum[k]-J)/blend; h=1-sst(0,1,abs(u)); W[tuple(round(c,6) for c in p)]={names[1]:h,(names[0] if u<0 else names[2]):1-h} if h<.9999 else {names[1]:1.0}
+    return (vs,fs),(lambda p:W[tuple(round(c,6) for c in p)])
 body=Mesh()
 def bshape(v):
     v=v.copy(); k=1+.16*sst(.3,-.6,v.z)-.10*sst(.2,1,v.z); v.x*=k; v.y*=k; return v
@@ -63,10 +74,14 @@ body.add(*ellipsoid(HC,HR,seg=128,rings=84,shape=head_shape),head_col,'head')
 for s,S in ((1,'L'),(-1,'R')):
     m=(lambda p:p) if s>0 else mx
     sh,el,ha=m(SH),m(EL),m(HA)
-    body.add(*tube([sh,el,ha],[.054,.047,.045],seg=24),limb_col(ha,.082),chain([f'upperarm.{S}',f'lowerarm.{S}'],[sh,el,ha]))
-    body.add(*ellipsoid(ha,(.056,.058,.052),seg=28,rings=18),CREAM,f'hand.{S}')
+    g,w=limb([sh,el,ha],[.054,.0485,.046],[f'upperarm.{S}',f'elbow.{S}',f'lowerarm.{S}'],blend=.056); body.add(*g,limb_col(ha,.082),w)
+    # paw: soft mitten with four toes, pink pads on the side that faces forward when the arm is up and holds the bar when it is bent
+    d=(Vector(ha)-Vector(el)).normalized(); nz=Vector((0,-1,0)); nz=(nz-d*nz.dot(d)).normalized(); lat=nz.cross(d).normalized(); Q=Matrix((lat,nz,d)).transposed(); c0=Vector(ha)+d*.006
+    body.add(*ellipsoid(c0,(.056,.048,.054),rot=Q,seg=32,rings=20),CREAM,f'hand.{S}')
+    for t,o in ((-.036,.030),(-.0125,.042),(.0125,.042),(.036,.030)): body.add(*ellipsoid(c0+lat*t+d*o+nz*.006,(.0175,.024,.0225),rot=Q,seg=18,rings=12),CREAM,f'hand.{S}'); body.add(*ellipsoid(c0+lat*t+d*(o+.004)+nz*.0265,(.0085,.0050,.0100),rot=Q,seg=14,rings=8),PINK,f'hand.{S}')
+    body.add(*ellipsoid(c0+nz*.0415-d*.010,(.0235,.0085,.0175),rot=Q,seg=20,rings=10),PINK,f'hand.{S}')
     hi,kn,fo=m(HI),m(KN),m(FO)
-    body.add(*tube([hi,kn,fo],[.074,.058,.045],seg=24),limb_col(fo,.075),chain([f'upperleg.{S}',f'lowerleg.{S}'],[hi,kn,fo]))
+    g,w=limb([hi,kn,fo],[.074,.060,.046],[f'upperleg.{S}',f'knee.{S}',f'lowerleg.{S}'],blend=.066); body.add(*g,limb_col(fo,.075),w)
     fc=Vector(fo)+Vector((0,-.022,-.002))
     body.add(*ellipsoid(fc,(.058,.085,.043),seg=32,rings=18),lambda p:CREAM,f'foot.{S}')
     for t in (-.024,0,.024): body.add(*ellipsoid(fc+Vector((t,-.066,.002)),(.0185,.026,.026),seg=16,rings=10),CREAM,f'foot.{S}')
@@ -138,8 +153,8 @@ bone('root',(0,.12,.62),(0,.12,.72)); bone('pelvis',(0,.13,.80),(0,.13,.92),'roo
 for s,S in ((1,'L'),(-1,'R')):
     m=(lambda p:p) if s>0 else mx
     bone(f'ear.{S}',(s*.158,.06,1.475),(s*.236,.055,1.665),'head'); e,n=face(s*.112,1.33); bone(f'eye.{S}',e,e+Vector((0,0,.05)),'head')
-    bone(f'upperarm.{S}',m(SH),m(EL),'chest'); bone(f'lowerarm.{S}',m(EL),m(HA),f'upperarm.{S}'); h=Vector(m(HA)); bone(f'hand.{S}',h,h+Vector((0,-.05,0)),f'lowerarm.{S}')
-    bone(f'upperleg.{S}',m(HI),m(KN),'pelvis'); bone(f'lowerleg.{S}',m(KN),m(FO),f'upperleg.{S}'); f=Vector(m(FO)); bone(f'foot.{S}',f,f+Vector((0,-.06,0)),f'lowerleg.{S}')
+    bone(f'upperarm.{S}',m(SH),m(EL),'chest'); bone(f'lowerarm.{S}',m(EL),m(HA),f'upperarm.{S}'); bone(f'elbow.{S}',m(EL),m(HA),f'upperarm.{S}'); h=Vector(m(HA)); bone(f'hand.{S}',h,h+Vector((0,-.05,0)),f'lowerarm.{S}')
+    bone(f'upperleg.{S}',m(HI),m(KN),'pelvis'); bone(f'lowerleg.{S}',m(KN),m(FO),f'upperleg.{S}'); bone(f'knee.{S}',m(KN),m(FO),f'upperleg.{S}'); f=Vector(m(FO)); bone(f'foot.{S}',f,f+Vector((0,-.06,0)),f'lowerleg.{S}')
 for i in range(6): bone(f'tail{i+1}',TAIL[i],TAIL[i+1],f'tail{i}' if i else 'pelvis')
 for nm,P in (('scarfA',SCA),('scarfB',SCB)):
     for i in range(3): bone(f'{nm}{i+1}',P[i],P[i+1],f'{nm}{i}' if i else 'chest')
@@ -187,7 +202,10 @@ def clip(name,frames,fn,step=2):
     arm.animation_data.action=act
     for f in range(0,frames+1,step):
         for b in pb: b.rotation_quaternion=(1,0,0,0); b.location=(0,0,0); b.scale=(1,1,1)
+        for s_,n in ((1,'L'),(-1,'R')): aim_arm(n,*[(s_*d[0],d[1],d[2]) for d in HOLD])
         fn(2*math.pi*f/frames)
+        for n in 'LR':
+            for h,l in (('elbow.','lowerarm.'),('knee.','lowerleg.')): pb[h+n].rotation_quaternion=mathutils.Quaternion((1,0,0,0)).slerp(pb[l+n].rotation_quaternion,.5)
         for b in pb:
             b.keyframe_insert('rotation_quaternion',frame=f); b.keyframe_insert('location',frame=f); b.keyframe_insert('scale',frame=f)
     act.use_frame_range=True; act.frame_start=0; act.frame_end=frames

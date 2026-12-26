@@ -10,7 +10,7 @@ def add(n,col,fn=None,flip=False):
     if fn: v=fn(v)
     if flip: v=v*[-1,1,1]; t=t[:,::-1]
     me=bpy.data.meshes.new(n); me.from_pydata(v.tolist(),[],t.tolist()); me.polygons.foreach_set('use_smooth',[True]*len(t)); me.materials.append(mat(col)); o=bpy.data.objects.new(n,me); sc.collection.objects.link(o)
-a=math.radians(32); c,s=math.cos(a),math.sin(a)
+a=math.radians(20); c,s=math.cos(a),math.sin(a)
 def arm(v): return np.stack([.248+v[:,0]*c+v[:,2]*s,.005+v[:,1],1.112-v[:,0]*s+v[:,2]*c],1)
 add('head','F8A56C'); add('hair','3E2E30'); add('hoodie','83B7C4'); add('trousers','776866')
 for f in (0,1): add('hand','F8A56C',arm,f); add('foot','F8A56C',None,f); add('sandal','3F3536',None,f)

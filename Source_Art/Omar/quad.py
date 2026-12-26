@@ -22,5 +22,7 @@ for k in range(6):
 if len(o.data.polygons)>int(faces)*3: 
     print('QUADRIFLOW FAILED, decimating',r); m=o.modifiers.new('d','DECIMATE'); m.ratio=int(faces)*2/len(o.data.polygons); bpy.ops.object.modifier_apply(modifier='d')
 m=o.modifiers.new('w','SHRINKWRAP'); m.target=ref; m.wrap_method='NEAREST_SURFACEPOINT'; bpy.ops.object.modifier_apply(modifier='w')
+if n in('hoodie','tee','trousers'):                                          # both halves alike: mirror the right half
+    b=bmesh.new(); b.from_mesh(o.data); bmesh.ops.symmetrize(b,input=b.verts[:]+b.edges[:]+b.faces[:],direction='-X',dist=.0015); b.to_mesh(o.data); b.free()
 b=bmesh.new(); b.from_mesh(o.data); bmesh.ops.holes_fill(b,edges=[e for e in b.edges if e.is_boundary],sides=12); bmesh.ops.triangulate(b,faces=[f for f in b.faces if len(f.verts)>4]); b.to_mesh(o.data); b.free()
 me=o.data; f=[tuple(p.vertices) for p in me.polygons]; q=np.array([x if len(x)==4 else (*x,-1) for x in f],np.int32); v=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',v); np.savez(os.path.join(H,'build',f'quad_{n}.npz'),v=v.reshape(-1,3),q=q); print('QUAD',n,len(f),'faces',round(time.time()-t0,1),'s')

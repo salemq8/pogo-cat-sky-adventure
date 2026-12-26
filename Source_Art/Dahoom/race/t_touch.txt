@@ -1,0 +1,12 @@
+== driver_seated.npz
+   Paint free
+   Trim free
+== driver_left.npz
+   Paint free
+   Trim free
+== driver_right.npz
+   Paint free
+   Trim free
+== driver_cheer.npz
+   Paint free
+   Trim free

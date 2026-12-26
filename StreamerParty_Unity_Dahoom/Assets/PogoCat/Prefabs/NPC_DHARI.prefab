@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &554591945274840426
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1676601825792924217}
+  - component: {fileID: 6159909876716189605}
+  m_Layer: 0
+  m_Name: NPC_DHARI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1676601825792924217
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 554591945274840426}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9092408883254133133}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6159909876716189605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 554591945274840426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebf125d0750f5ca408ec241a1c149e90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PogoCat.DhariNpc
+  clips:
+  - {fileID: 5260893712990777116, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+  - {fileID: 1794253404109383657, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+  - {fileID: 7256586238313645615, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+  - {fileID: 2457579402353080539, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+  - {fileID: -6711737638195150693, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+  - {fileID: 7572257997535575076, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+  - {fileID: 4941612410089548209, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+  - {fileID: -6079946354161981937, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+  bodyMaterial: {fileID: 2100000, guid: 755a757f52aee72468d2af80f0e9a1d4, type: 2}
+  eyesMaterial: {fileID: 2100000, guid: 126a15f4353240f44bc9eb03615aa921, type: 2}
+--- !u!1001 &8765131641686681190
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1676601825792924217}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5233872314848007594, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 126a15f4353240f44bc9eb03615aa921, type: 2}
+    - target: {fileID: -715242421655344893, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 755a757f52aee72468d2af80f0e9a1d4, type: 2}
+    - target: {fileID: -475241075848817117, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 755a757f52aee72468d2af80f0e9a1d4, type: 2}
+    - target: {fileID: 919132149155446097, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: m_Name
+      value: Dhari
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053992707479860995, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 755a757f52aee72468d2af80f0e9a1d4, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+--- !u!4 &9092408883254133133 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1bff1dd198fc7a54ab7005d12563c550, type: 3}
+  m_PrefabInstance: {fileID: 8765131641686681190}
+  m_PrefabAsset: {fileID: 0}
